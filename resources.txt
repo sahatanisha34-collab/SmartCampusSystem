@@ -1,0 +1,21 @@
+{'resource_id': 'RES001', 'name': 'Epson Projector', 'category': 'Electronic Equipment', 'location': 'Room 406', 'quantity': 2, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES002', 'name': 'Dell Latitude Laptop', 'category': 'Computing', 'location': 'IT Lab 1', 'quantity': 5, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES003', 'name': 'Wireless Microphone', 'category': 'Audio Equipment', 'location': 'Auditorium', 'quantity': 4, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES004', 'name': 'Canon DSLR Camera', 'category': 'Media Gear', 'location': 'Media Room', 'quantity': 2, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES005', 'name': 'JBL PA Speaker', 'category': 'Audio Equipment', 'location': 'Seminar Hall A', 'quantity': 2, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES006', 'name': 'Main Seminar Hall', 'category': 'Seminar Hall', 'location': 'Block A Ground', 'quantity': 1, 'availability': 'Available', 'booking_count': 1, 'capacity': '150'}
+{'resource_id': 'RES007', 'name': 'Smart Classroom 101', 'category': 'Classroom', 'location': 'Room 101', 'quantity': 1, 'availability': 'Available', 'booking_count': 1, 'capacity': '60'}
+{'resource_id': 'RES008', 'name': 'AI Computer Lab', 'category': 'Computer Laboratory', 'location': 'Lab Block 2', 'quantity': 1, 'availability': 'Available', 'booking_count': 1, 'capacity': '40'}
+{'resource_id': 'RES009', 'name': 'Magnetic Whiteboard', 'category': 'Stationery', 'location': 'Room 204', 'quantity': 3, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES010', 'name': 'Heavy Duty Extension Board', 'category': 'Electrical', 'location': 'Room 305', 'quantity': 6, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES011', 'name': 'Cricket & Football Kit', 'category': 'Sports', 'location': 'Sports Complex', 'quantity': 3, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES012', 'name': 'Manfrotto Tripod', 'category': 'Media Gear', 'location': 'Media Room', 'quantity': 3, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES013', 'name': 'Smart Podium', 'category': 'Electronic Equipment', 'location': 'Seminar Hall B', 'quantity': 1, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES014', 'name': 'MacBook Pro', 'category': 'Computing', 'location': 'IT Lab 2', 'quantity': 2, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES015', 'name': 'Conference Room B', 'category': 'Classroom', 'location': 'Admin Block', 'quantity': 1, 'availability': 'Available', 'booking_count': 1, 'capacity': '30'}
+{'resource_id': 'RES016', 'name': 'Badminton Kit', 'category': 'Sports', 'location': 'Sports Complex', 'quantity': 4, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES017', 'name': 'Sony Handycam', 'category': 'Media Gear', 'location': 'Room 406', 'quantity': 2, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES018', 'name': 'Laser Pointer & Clicker', 'category': 'Electronic Equipment', 'location': 'Room 101', 'quantity': 5, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': 'RES019', 'name': 'Networking Lab', 'category': 'Computer Laboratory', 'location': 'Lab Block 3', 'quantity': 1, 'availability': 'Available', 'booking_count': 1, 'capacity': '35'}
+{'resource_id': 'RES020', 'name': 'Portable Projector Screen', 'category': 'Electronic Equipment', 'location': 'Seminar Hall A', 'quantity': 2, 'availability': 'Available', 'booking_count': 1, 'condition': 'Good'}
+{'resource_id': '1001', 'name': 'Smart board', 'category': 'Room', 'location': 'Room 5001', 'quantity': 1, 'availability': 'Available', 'booking_count': 0, 'capacity': '50'}

@@ -1,0 +1,192 @@
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:37:02
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 14-11-2026 22:43:10
+Total Resources: 20
+Available Resources: 20
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}}
+====================================
+
+=== SMART CAMPUS RESOURCE REPORT ===
+Generated On: 24-11-2026 21:01:58
+Total Resources: 21
+Available Resources: 21
+Booked Resources: 0
+Cancelled Bookings: 5
+Completed Bookings: 5
+Most Frequently Booked Resource ID: RES002
+Most Active User ID: U002
+Most Used Location: Media Room
+Total Booking Hours (NumPy): 26.0 hrs
+Average Booking Duration (NumPy): 1.73 hrs
+Duration Std Dev (SciPy): 0.46
+Category Breakdown: {'Electronic Equipment': {'total': 4, 'available': 4, 'booked': 0}, 'Computing': {'total': 2, 'available': 2, 'booked': 0}, 'Audio Equipment': {'total': 2, 'available': 2, 'booked': 0}, 'Media Gear': {'total': 3, 'available': 3, 'booked': 0}, 'Seminar Hall': {'total': 1, 'available': 1, 'booked': 0}, 'Classroom': {'total': 2, 'available': 2, 'booked': 0}, 'Computer Laboratory': {'total': 2, 'available': 2, 'booked': 0}, 'Stationery': {'total': 1, 'available': 1, 'booked': 0}, 'Electrical': {'total': 1, 'available': 1, 'booked': 0}, 'Sports': {'total': 2, 'available': 2, 'booked': 0}, 'Room': {'total': 1, 'available': 1, 'booked': 0}}
+====================================
+

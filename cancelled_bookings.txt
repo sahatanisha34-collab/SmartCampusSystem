@@ -1,0 +1,5 @@
+{'booking_id': 'B001', 'user_id': 'U002', 'resource_id': 'RES002', 'booking_date': '16-12-2026', 'start_time': '10:30 AM', 'end_time': '12:30 PM', 'purpose': 'Academic Session 1', 'status': 'Cancelled'}
+{'booking_id': 'B002', 'user_id': 'U003', 'resource_id': 'RES003', 'booking_date': '17-12-2026', 'start_time': '01:00 PM', 'end_time': '03:00 PM', 'purpose': 'Academic Session 2', 'status': 'Cancelled'}
+{'booking_id': 'B003', 'user_id': 'U004', 'resource_id': 'RES004', 'booking_date': '18-12-2026', 'start_time': '03:30 PM', 'end_time': '05:30 PM', 'purpose': 'Academic Session 3', 'status': 'Cancelled'}
+{'booking_id': 'B004', 'user_id': 'U005', 'resource_id': 'RES005', 'booking_date': '19-12-2026', 'start_time': '09:00 AM', 'end_time': '10:00 AM', 'purpose': 'Academic Session 4', 'status': 'Cancelled'}
+{'booking_id': 'B005', 'user_id': 'U006', 'resource_id': 'RES006', 'booking_date': '20-12-2026', 'start_time': '10:30 AM', 'end_time': '12:30 PM', 'purpose': 'Academic Session 5', 'status': 'Cancelled'}
