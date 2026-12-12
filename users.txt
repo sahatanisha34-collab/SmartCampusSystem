@@ -28,3 +28,4 @@
 {'user_id': 'U028', 'name': 'Campus User 28', 'user_type': 'Teacher', 'department': 'Computer Applications', 'semester': 0, 'email': 'user28@campus.edu', 'contact': '9876543028'}
 {'user_id': 'U029', 'name': 'Campus User 29', 'user_type': 'Teacher', 'department': 'Computer Applications', 'semester': 0, 'email': 'user29@campus.edu', 'contact': '9876543029'}
 {'user_id': 'U030', 'name': 'Campus User 30', 'user_type': 'Teacher', 'department': 'Computer Applications', 'semester': 0, 'email': 'user30@campus.edu', 'contact': '9876543030'}
+{'user_id': 'B041', 'name': 'Tanisha Saha', 'user_type': 'Student', 'department': 'Computer Applications', 'semester': 3, 'email': 'sahatanisha14@gmail.com', 'contact': '6253816155'}

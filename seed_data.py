@@ -47,43 +47,69 @@ def populate_minimum_dataset():
             uid, f"Campus User {i}", utype, "Computer Applications",
             sem, f"user{i}@campus.edu", f"9876543{i:03d}"
         )
+    # 3. Create 40 Valid Bookings
 
-    # 3. Create 40 Valid Bookings across future dates in December 2026 (Section 19)
     time_slots = [
         ("09:00 AM", "10:00 AM"),
         ("10:30 AM", "12:30 PM"),
         ("01:00 PM", "03:00 PM"),
         ("03:30 PM", "05:30 PM"),
     ]
-    for i in range(1, 41):
-        bid = f"B{i:03d}"
-        uid = f"U{(i % 30) + 1:03d}"
-        rid = f"RES{(i % 20) + 1:03d}"
-        day = (i % 10) + 15  # Dates from 15-12-2026 to 24-12-2026
-        date_str = f"{day:02d}-12-2026"
-        start_t, end_t = time_slots[i % 4]
-        mgr.book_resource(bid, uid, rid, date_str, start_t, end_t, f"Academic Session {i}")
 
-    # 4. Cancel 5 Bookings (Section 19)
+    for i in range(1, 41):
+
+        bid = f"B{i:03d}"
+        uid = f"U{((i - 1) % 30) + 1:03d}"
+
+        resource_number = ((i - 1) % 20) + 1
+        rid = f"RES{resource_number:03d}"
+
+        occurrence = (i - 1) // 20
+        day = 15 + ((resource_number - 1) % 10) + (occurrence * 5)
+
+        date_str = f"{day:02d}-12-2026"
+
+        start_t, end_t = time_slots[(i - 1) % 4]
+
+        status, message = mgr.book_resource(
+            bid, uid, rid, date_str,
+            start_t, end_t, f"Academic Session {i}"
+        )
+
+        print(f"{bid}: {status} - {message}")
+
+    # 4. Cancel 5 Bookings
+
     for b_id in ["B001", "B002", "B003", "B004", "B005"]:
         mgr.cancel_booking(b_id)
 
-    # 5. Mark 5 Bookings as Completed (Section 19)
+    # 5. Mark 5 Bookings as Completed
+
     for b_id in ["B006", "B007", "B008", "B009", "B010"]:
         mgr.update_booking_status(b_id, "Completed")
 
-    # 6. Test 5 Conflicting Booking Attempts (Section 19)
+    # 6. Test 5 Conflicting Booking Attempts
+
     print("--- Testing 5 Conflicting Bookings ---")
+
     for i in range(11, 16):
         day = (i % 10) + 15
         date_str = f"{day:02d}-12-2026"
+
         start_t, end_t = time_slots[i % 4]
         rid = f"RES{(i % 20) + 1:03d}"
-        status, msg = mgr.book_resource(f"CONF{i}", "U029", rid, date_str, start_t, end_t, "Conflict Test")
+
+        status, msg = mgr.book_resource(
+            f"CONF{i}", "U029", rid, date_str,
+            start_t, end_t, "Conflict Test"
+        )
+
         print(f"Attempt CONF{i}: {status} -> {msg}")
 
-    # 7. Test 5 Invalid Booking Attempts (Past dates / Start after End) (Section 19)
+    # 7. Test 5 Invalid Booking Attempts
+
     print("\n--- Testing 5 Invalid Bookings ---")
+
     invalid_cases = [
         ("INV1", "U001", "RES001", "10-01-2025", "10:00 AM", "11:00 AM", "Past Date"),
         ("INV2", "U002", "RES002", "20-12-2026", "02:00 PM", "01:00 PM", "Start > End"),
@@ -91,11 +117,13 @@ def populate_minimum_dataset():
         ("INV4", "U999", "RES001", "20-12-2026", "10:00 AM", "11:00 AM", "Unknown User"),
         ("INV5", "U001", "RES999", "20-12-2026", "10:00 AM", "11:00 AM", "Unknown Resource"),
     ]
+
     for case in invalid_cases:
         status, msg = mgr.book_resource(*case)
         print(f"Attempt {case[0]}: {status} -> {msg}")
 
-    # 8. Generate 10 Reports (Section 19)
+    # 8. Generate 10 Reports
+
     for _ in range(10):
         rep.generate_resource_report()
 

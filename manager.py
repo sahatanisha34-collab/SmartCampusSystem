@@ -5,13 +5,17 @@ from models import Equipment, Room, SportsResource, User, Booking
 
 
 class BookingManager:
+
     def __init__(self):
-        self.resources = []  # List of resource dictionaries (Section 9)
-        self.users = []      # List of user dictionaries (Section 9)
-        self.bookings = []   # List of booking dictionaries (Section 9)
+        self.resources = []
+        self.users = []
+        self.bookings = []
         self.load_all_data()
 
-    # --- FILE HANDLING (Section 14) ---
+    # ==========================================
+    # 1. FILE HANDLING
+    # ==========================================
+
     def save_resources_to_file(self):
         with open("resources.txt", "w") as f:
             for r in self.resources:
@@ -19,6 +23,7 @@ class BookingManager:
 
     def load_resources_from_file(self):
         self.resources = []
+
         if os.path.exists("resources.txt"):
             with open("resources.txt", "r") as f:
                 for line in f:
@@ -32,6 +37,7 @@ class BookingManager:
 
     def load_users_from_file(self):
         self.users = []
+
         if os.path.exists("users.txt"):
             with open("users.txt", "r") as f:
                 for line in f:
@@ -45,186 +51,433 @@ class BookingManager:
 
     def load_bookings_from_file(self):
         self.bookings = []
+
         if os.path.exists("bookings.txt"):
             with open("bookings.txt", "r") as f:
                 for line in f:
                     if line.strip():
-                        self.bookings.append(ast.literal_eval(line.strip()))
+                        booking = ast.literal_eval(line.strip())
+                        booking.setdefault("quantity", 1)
+                        self.bookings.append(booking)
 
     def load_all_data(self):
         self.load_resources_from_file()
         self.load_users_from_file()
         self.load_bookings_from_file()
 
-    # --- RECURSION REQUIREMENT (Section 11) ---
+    # ==========================================
+    # 2. RECURSIVE RESOURCE SEARCH
+    # ==========================================
+
     def search_resource_recursively(self, resources, index, resource_id):
+
         if index == len(resources):
             return None
+
         if resources[index]["resource_id"].lower() == resource_id.lower():
             return resources[index]
-        return self.search_resource_recursively(resources, index + 1, resource_id)
 
-    # --- RESOURCE & USER MANAGEMENT (Sections 8A, 8C, 8D, 10) ---
+        return self.search_resource_recursively(
+            resources, index + 1, resource_id
+        )
+
+    # ==========================================
+    # 3. RESOURCE MANAGEMENT
+    # ==========================================
+
     def validate_resource_data(self, res_id, name, qty):
+
         if not res_id.strip() or not name.strip():
             return False, "Resource ID and Name cannot be empty."
-        if int(qty) <= 0:
+
+        try:
+            qty = int(qty)
+        except (ValueError, TypeError):
+            return False, "Quantity must be a valid number."
+
+        if qty <= 0:
             return False, "Quantity must be greater than 0."
+
         if self.search_resource_recursively(self.resources, 0, res_id):
             return False, "Resource ID already exists."
+
         return True, "Valid"
 
     def add_resource(self, res_id, name, category, location, qty, extra_attr="Good"):
+
         valid, msg = self.validate_resource_data(res_id, name, qty)
+
         if not valid:
             return False, msg
 
-        if category.lower() in ["room", "seminar hall", "classroom", "computer laboratory"]:
-            obj = Room(res_id, name, category, location, qty, extra_attr)
+        if category.lower() in [
+            "room", "seminar hall",
+            "classroom", "computer laboratory"
+        ]:
+
+            obj = Room(
+                res_id, name, category, location, qty, extra_attr
+            )
+
         elif "sport" in category.lower():
-            obj = SportsResource(res_id, name, category, location, qty, extra_attr)
+
+            obj = SportsResource(
+                res_id, name, category, location, qty, extra_attr
+            )
+
         else:
-            obj = Equipment(res_id, name, category, location, qty, extra_attr)
+
+            obj = Equipment(
+                res_id, name, category, location, qty, extra_attr
+            )
 
         self.resources.append(obj.to_dict())
         self.save_resources_to_file()
+
         return True, "Resource added successfully."
 
     def display_resources(self):
         return self.resources
 
+    def search_resource(self, keyword):
+
+        kw = keyword.strip().lower()
+        results = []
+
+        for r in self.resources:
+
+            if (
+                kw in r["name"].lower()
+                or kw in r["category"].lower()
+                or kw in r["location"].lower()
+                or kw in r["availability"].lower()
+                or kw in str(r.get("condition", "")).lower()
+            ):
+                results.append(r)
+
+        return results
+
+    # ==========================================
+    # 4. USER MANAGEMENT
+    # ==========================================
+
     def register_user(self, user_id, name, user_type, dept, sem, email, contact):
+
         if not user_id.strip() or not name.strip():
             return False, "User ID and Name are required."
+
         for u in self.users:
             if u["user_id"] == user_id:
                 return False, "User ID already registered."
+
         user = User(user_id, name, user_type, dept, sem, email, contact)
+
         self.users.append(user.to_dict())
         self.save_users_to_file()
+
         return True, "User registered successfully."
 
     def display_users(self):
         return self.users
 
-    def search_resource(self, keyword):
-        kw = keyword.strip().lower()
-        results = []
-        for r in self.resources:
-            if (kw in r["name"].lower() or
-                kw in r["category"].lower() or
-                kw in r["location"].lower() or
-                kw in r["availability"].lower() or
-                kw in str(r.get("condition", "")).lower()):
-                results.append(r)
-        return results
+    # ==========================================
+    # 5. DATE AND TIME MANAGEMENT
+    # ==========================================
 
-    # --- DATE, TIME & CONFLICT RULES (Sections 6, 7, 10, 13) ---
     def parse_datetime(self, date_str, time_str):
-        return datetime.strptime(f"{date_str} {time_str}", "%d-%m-%Y %I:%M %p")
+
+        return datetime.strptime(
+            f"{date_str} {time_str}",
+            "%d-%m-%Y %I:%M %p"
+        )
 
     def calculate_booking_duration(self, date_str, start_time, end_time):
+
         start_dt = self.parse_datetime(date_str, start_time)
         end_dt = self.parse_datetime(date_str, end_time)
+
         return (end_dt - start_dt).total_seconds() / 3600.0
 
     def validate_booking_time(self, date_str, start_time, end_time, max_hours=4):
+
         try:
             start_dt = self.parse_datetime(date_str, start_time)
             end_dt = self.parse_datetime(date_str, end_time)
+
         except ValueError:
-            return False, "Invalid format. Use DD-MM-YYYY and HH:MM AM/PM."
+            return False, (
+                "Invalid format. Use DD-MM-YYYY and HH:MM AM/PM."
+            )
 
         if start_dt < datetime.now():
             return False, "Booking date/time cannot be in the past."
+
         if start_dt >= end_dt:
             return False, "Start time must be before end time."
-        if self.calculate_booking_duration(date_str, start_time, end_time) > max_hours:
-            return False, f"Booking duration exceeds {max_hours} hours limit."
+
+        duration = (end_dt - start_dt).total_seconds() / 3600
+
+        if duration > max_hours:
+            return False, (
+                f"Booking duration exceeds {max_hours} hours limit."
+            )
+
         return True, "Valid"
 
-    def check_booking_conflict(self, user_id, resource_id, date_str, start_time, end_time):
+    # ==========================================
+    # 6. BOOKING CONFLICT DETECTION
+    # ==========================================
+
+    def check_booking_conflict(
+        self, user_id, resource_id, date_str,
+        start_time, end_time, requested_quantity=1
+    ):
+
+        try:
+            requested_quantity = int(requested_quantity)
+        except (ValueError, TypeError):
+            return True, "Quantity must be a valid number."
+
+        if requested_quantity <= 0:
+            return True, "Quantity must be greater than zero."
+
         new_start = self.parse_datetime(date_str, start_time)
         new_end = self.parse_datetime(date_str, end_time)
 
-        for b in self.bookings:
-            if b["status"] in ["Confirmed", "Pending"] and b["booking_date"] == date_str:
-                existing_start = self.parse_datetime(b["booking_date"], b["start_time"])
-                existing_end = self.parse_datetime(b["booking_date"], b["end_time"])
+        resource = self.search_resource_recursively(
+            self.resources, 0, resource_id
+        )
 
-                # Overlap condition: (StartA < EndB) and (EndA > StartB)
-                if new_start < existing_end and new_end > existing_start:
-                    if b["resource_id"] == resource_id:
-                        return True, "Conflict: Resource already booked for this time slot."
-                    if b["user_id"] == user_id:
-                        return True, "Conflict: User already has an overlapping booking."
+        if not resource:
+            return True, "Resource not found."
+
+        if resource["availability"] != "Available":
+            return True, "Resource is unavailable."
+
+        total_quantity = int(resource["quantity"])
+
+        if requested_quantity > total_quantity:
+            return True, "Requested quantity exceeds total resource quantity."
+
+        overlapping_quantity = 0
+
+        for b in self.bookings:
+
+            if b["status"] not in ["Confirmed", "Pending"]:
+                continue
+
+            if b["booking_date"] != date_str:
+                continue
+
+            existing_start = self.parse_datetime(
+                b["booking_date"], b["start_time"]
+            )
+
+            existing_end = self.parse_datetime(
+                b["booking_date"], b["end_time"]
+            )
+
+            overlap = (
+                new_start < existing_end
+                and new_end > existing_start
+            )
+
+            if overlap:
+
+                if b["user_id"] == user_id:
+                    return True, (
+                        "Conflict: User already has an overlapping booking."
+                    )
+
+                if b["resource_id"].lower() == resource_id.lower():
+
+                    overlapping_quantity += int(
+                        b.get("quantity", 1)
+                    )
+
+        available_quantity = total_quantity - overlapping_quantity
+
+        if requested_quantity > available_quantity:
+            return True, (
+                f"Only {available_quantity} units are available."
+            )
+
         return False, "No Conflict"
 
+    # ==========================================
+    # 7. BOOKING STATUS CLASSIFICATION
+    # ==========================================
+
     def check_booking_status(self, resource_available, conflict, valid_data):
+
         if not valid_data:
             return "Invalid"
+
         elif conflict:
             return "Conflict"
+
         elif resource_available:
             return "Confirmed"
+
         else:
             return "Pending"
 
-    def book_resource(self, booking_id, user_id, resource_id, date_str, start_time, end_time, purpose):
-        user_exists = any(u["user_id"] == user_id for u in self.users)
-        resource = self.search_resource_recursively(self.resources, 0, resource_id)
+    # ==========================================
+    # 8. BOOK RESOURCE - QUANTITY BASED
+    # ==========================================
+
+    def book_resource(
+        self, booking_id, user_id, resource_id,
+        date_str, start_time, end_time, purpose, quantity=1
+    ):
+
+        for b in self.bookings:
+            if b["booking_id"] == booking_id:
+                return "Invalid", "Booking ID already exists."
+
+        user_exists = any(
+            u["user_id"] == user_id for u in self.users
+        )
+
+        resource = self.search_resource_recursively(
+            self.resources, 0, resource_id
+        )
 
         if not user_exists or not resource:
             return "Invalid", "User ID or Resource ID does not exist."
 
-        valid_time, time_msg = self.validate_booking_time(date_str, start_time, end_time)
+        try:
+            quantity = int(quantity)
+        except (ValueError, TypeError):
+            return "Invalid", "Please enter a valid quantity."
+
+        if quantity <= 0:
+            return "Invalid", "Quantity must be greater than zero."
+
+        valid_time, time_msg = self.validate_booking_time(
+            date_str, start_time, end_time
+        )
+
         if not valid_time:
             return "Invalid", time_msg
 
-        is_available = (resource["availability"] == "Available" and resource["quantity"] > 0)
-        conflict, conflict_msg = self.check_booking_conflict(user_id, resource_id, date_str, start_time, end_time)
+        conflict, conflict_msg = self.check_booking_conflict(
+            user_id, resource_id,
+            date_str, start_time, end_time,
+            quantity
+        )
 
-        status = self.check_booking_status(is_available, conflict, valid_time)
+        status = self.check_booking_status(
+            True, conflict, valid_time
+        )
+
         if status != "Confirmed":
-            return status, conflict_msg if conflict else "Resource unavailable."
+            return status, conflict_msg
 
-        booking = Booking(booking_id, user_id, resource_id, date_str, start_time, end_time, purpose, status)
+        booking = Booking(
+            booking_id, user_id, resource_id,
+            date_str, start_time, end_time,
+            purpose, status, quantity
+        )
+
         self.bookings.append(booking.to_dict())
 
-        # Increment booking count for Lambda sorting
-        resource["booking_count"] = resource.get("booking_count", 0) + 1
+        resource["booking_count"] = (
+            resource.get("booking_count", 0) + 1
+        )
+
         self.save_bookings_to_file()
         self.save_resources_to_file()
+
         return "Confirmed", f"Booking {booking_id} confirmed!"
 
+    # ==========================================
+    # 9. CANCEL BOOKING
+    # ==========================================
+
     def cancel_booking(self, booking_id):
+
         for b in self.bookings:
+
             if b["booking_id"] == booking_id:
+
+                if b["status"] == "Cancelled":
+                    return False, "Booking is already cancelled."
+
+                if b["status"] == "Completed":
+                    return False, "Completed booking cannot be cancelled."
+
                 b["status"] = "Cancelled"
-                res = self.search_resource_recursively(self.resources, 0, b["resource_id"])
-                if res:
-                    res["availability"] = "Available"
+
                 with open("cancelled_bookings.txt", "a") as f:
                     f.write(str(b) + "\n")
+
                 self.save_bookings_to_file()
-                self.save_resources_to_file()
+
                 return True, f"Booking {booking_id} cancelled."
+
         return False, "Booking ID not found."
 
+    # ==========================================
+    # 10. DISPLAY USER BOOKINGS
+    # ==========================================
+
     def display_user_bookings(self, user_id):
-        return [b for b in self.bookings if b["user_id"] == user_id]
+
+        return [
+            b for b in self.bookings
+            if b["user_id"] == user_id
+        ]
+
+    # ==========================================
+    # 11. UPDATE BOOKING STATUS
+    # ==========================================
 
     def update_booking_status(self, booking_id, new_status):
+
+        allowed_statuses = [
+            "Confirmed", "Pending",
+            "Cancelled", "Completed"
+        ]
+
+        if new_status not in allowed_statuses:
+            return False, "Invalid booking status."
+
         for b in self.bookings:
+
             if b["booking_id"] == booking_id:
+
+                if b["status"] == "Cancelled":
+                    return False, "Cancelled booking cannot be updated."
+
+                if b["status"] == "Completed":
+                    return False, "Completed booking cannot be updated."
+
                 b["status"] = new_status
+
                 self.save_bookings_to_file()
+
                 return True, f"Status updated to {new_status}."
+
         return False, "Booking not found."
 
-    # --- LAMBDA SORTING (Section 12) ---
+    # ==========================================
+    # 12. LAMBDA SORTING
+    # ==========================================
+
     def get_sorted_resources_by_popularity(self):
-        return sorted(self.resources, key=lambda r: r.get("booking_count", 0), reverse=True)
+
+        return sorted(
+            self.resources,
+            key=lambda r: r.get("booking_count", 0),
+            reverse=True
+        )
 
     def get_sorted_bookings_by_date(self):
-        return sorted(self.bookings, key=lambda b: b["booking_date"])
+
+        return sorted(
+            self.bookings,
+            key=lambda b: datetime.strptime(
+                b["booking_date"], "%d-%m-%Y"
+            )
+        )

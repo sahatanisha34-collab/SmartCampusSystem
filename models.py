@@ -13,7 +13,9 @@ class User:
 
 
 class Resource:
-    def __init__(self, resource_id, name, category, location, quantity, availability="Available", booking_count=0):
+    def __init__(self, resource_id, name, category, location, quantity,
+                 availability="Available", booking_count=0):
+
         self.resource_id = resource_id
         self.name = name
         self.category = category
@@ -28,32 +30,53 @@ class Resource:
 
 # Inheritance Structure (Section 16)
 class Equipment(Resource):
-    def __init__(self, resource_id, name, category, location, quantity, condition, availability="Available", booking_count=0):
-        super().__init__(resource_id, name, category, location, quantity, availability, booking_count)
+    def __init__(self, resource_id, name, category, location, quantity,
+                 condition, availability="Available", booking_count=0):
+
+        super().__init__(
+            resource_id, name, category, location,
+            quantity, availability, booking_count
+        )
         self.condition = condition
 
 
 class Room(Resource):
-    def __init__(self, resource_id, name, category, location, quantity, capacity, availability="Available", booking_count=0):
-        super().__init__(resource_id, name, category, location, quantity, availability, booking_count)
+    def __init__(self, resource_id, name, category, location, quantity,
+                 capacity, availability="Available", booking_count=0):
+
+        super().__init__(
+            resource_id, name, category, location,
+            quantity, availability, booking_count
+        )
         self.capacity = capacity
 
 
 class SportsResource(Resource):
-    def __init__(self, resource_id, name, category, location, quantity, condition, availability="Available", booking_count=0):
-        super().__init__(resource_id, name, category, location, quantity, availability, booking_count)
+    def __init__(self, resource_id, name, category, location, quantity,
+                 condition, availability="Available", booking_count=0):
+
+        super().__init__(
+            resource_id, name, category, location,
+            quantity, availability, booking_count
+        )
         self.condition = condition
 
 
 class Booking:
-    def __init__(self, booking_id, user_id, resource_id, booking_date, start_time, end_time, purpose, status="Confirmed"):
+    def __init__(
+        self, booking_id, user_id, resource_id,
+        booking_date, start_time, end_time,
+        purpose, status="Confirmed", quantity=1
+    ):
+
         self.booking_id = booking_id
         self.user_id = user_id
         self.resource_id = resource_id
-        self.booking_date = booking_date            # Format: DD-MM-YYYY
-        self.time_slot = (start_time, end_time)     # Tuple requirement (Section 9)
+        self.booking_date = booking_date
+        self.time_slot = (start_time, end_time)
         self.purpose = purpose
         self.status = status
+        self.quantity = int(quantity)
 
     def to_dict(self):
         return {
@@ -64,5 +87,6 @@ class Booking:
             "start_time": self.time_slot[0],
             "end_time": self.time_slot[1],
             "purpose": self.purpose,
+            "quantity": self.quantity,
             "status": self.status
         }
